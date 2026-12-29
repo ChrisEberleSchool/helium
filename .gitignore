@@ -1,5 +1,7 @@
 # Build output
 /build/
+/build-release/
+/build-plain/
 /cmake-build-*/
 
 # CMake generated files
@@ -19,7 +21,9 @@ compile_commands.json
 *.lib
 
 # IDE / editor
-.vscode/
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
 .idea/
 
 # OS files

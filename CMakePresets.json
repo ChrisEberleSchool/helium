@@ -1,0 +1,52 @@
+{
+    "version": 6,
+    "configurePresets": [
+        {
+            "name": "debug",
+            "displayName": "Debug with sanitizers (everyday use)",
+            "generator": "Ninja",
+            "binaryDir": "${sourceDir}/build",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Debug",
+                "HELIUM_SANITIZE": "ON"
+            }
+        },
+        {
+            "name": "plain",
+            "displayName": "Debug without sanitizers (for strace and gdb)",
+            "generator": "Ninja",
+            "binaryDir": "${sourceDir}/build-plain",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Debug",
+                "HELIUM_SANITIZE": "OFF"
+            }
+        },
+        {
+            "name": "release",
+            "displayName": "Optimized (for servers)",
+            "generator": "Ninja",
+            "binaryDir": "${sourceDir}/build-release",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Release",
+                "HELIUM_SANITIZE": "OFF"
+            }
+        }
+    ],
+    "buildPresets": [
+        { "name": "debug", "configurePreset": "debug" },
+        { "name": "plain", "configurePreset": "plain" },
+        { "name": "release", "configurePreset": "release" }
+    ],
+    "testPresets": [
+        {
+            "name": "debug",
+            "configurePreset": "debug",
+            "output": { "outputOnFailure": true }
+        },
+        {
+            "name": "plain",
+            "configurePreset": "plain",
+            "output": { "outputOnFailure": true }
+        }
+    ]
+}
