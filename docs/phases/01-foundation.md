@@ -1,6 +1,6 @@
 # Phase 1: Foundation
 
-Afterwards, Helium can understand what you type. Tick items off in [PLAN.md](../../PLAN.md), not here.
+Afterwards, Helium can understand what you type. Tick items off in [PLAN.md](../PLAN.md), not here.
 
 ## Items
 

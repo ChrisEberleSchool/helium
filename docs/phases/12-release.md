@@ -1,6 +1,6 @@
 # Phase 12: Release
 
-Afterwards, Helium can be installed and used by others. Tick items off in [PLAN.md](../../PLAN.md), not here.
+Afterwards, Helium can be installed and used by others. Tick items off in [PLAN.md](../PLAN.md), not here.
 
 ## Items
 

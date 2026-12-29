@@ -1,6 +1,6 @@
 # Phase 3: Namespaces
 
-Afterwards, Helium can hide the host from a program. Tick items off in [PLAN.md](../../PLAN.md), not here.
+Afterwards, Helium can hide the host from a program. Tick items off in [PLAN.md](../PLAN.md), not here.
 
 The order matters. UTS is a small warm-up. The user namespace comes next because it permits all the others without root.
 

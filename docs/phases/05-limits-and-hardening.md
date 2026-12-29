@@ -1,6 +1,6 @@
 # Phase 5: Limits and hardening
 
-Afterwards, Helium can contain a misbehaving program. Tick items off in [PLAN.md](../../PLAN.md), not here.
+Afterwards, Helium can contain a misbehaving program. Tick items off in [PLAN.md](../PLAN.md), not here.
 
 Namespaces alone are not a security boundary. This phase adds the rest.
 

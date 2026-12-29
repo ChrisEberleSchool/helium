@@ -1,6 +1,6 @@
 # Phase 2: Processes
 
-Afterwards, Helium can run a program and report how it went. Tick items off in [PLAN.md](../../PLAN.md), not here.
+Afterwards, Helium can run a program and report how it went. Tick items off in [PLAN.md](../PLAN.md), not here.
 
 ## Items
 

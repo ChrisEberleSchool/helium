@@ -1,6 +1,6 @@
 # Helium Design
 
-Why Helium is the way it is. Look things up here, there is nothing to tick. The work itself is in [PLAN.md](../PLAN.md).
+Why Helium is the way it is. Look things up here, there is nothing to tick. The work itself is in [PLAN.md](PLAN.md).
 
 ## Mission
 
@@ -70,7 +70,7 @@ Settled on 2026-12-29. If one changes, update it here first, then the items it a
 | Agent | Runs on a worker, answers managers | Phase 11 |
 | Worker Registry | Manager's list of workers, their keys and health | Phase 11 |
 
-[STRUCTURE.md](../STRUCTURE.md) shows which folder each component belongs in.
+[STRUCTURE.md](STRUCTURE.md) shows which folder each component belongs in.
 
 Create each component when its phase starts. Empty classes made in advance usually have the wrong shape.
 

@@ -1,6 +1,6 @@
 # Phase 11: Managers and workers
 
-Afterwards, Helium can manage every server from your terminal. Tick items off in [PLAN.md](../../PLAN.md), not here.
+Afterwards, Helium can manage every server from your terminal. Tick items off in [PLAN.md](../PLAN.md), not here.
 
 - A **worker** is a server that hosts apps.
 - A **manager** is any Helium terminal that watches and controls workers.

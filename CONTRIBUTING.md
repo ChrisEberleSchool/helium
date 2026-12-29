@@ -14,7 +14,7 @@
 <label>: <what this commit does>
 ```
 
-**Working on a plan item?** The label is its number from [PLAN.md](PLAN.md).
+**Working on a plan item?** The label is its number from [PLAN.md](docs/PLAN.md).
 
 ```
 1.3: add argument parser

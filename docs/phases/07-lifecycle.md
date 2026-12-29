@@ -1,6 +1,6 @@
 # Phase 7: Lifecycle
 
-Afterwards, Helium can manage many containers. Tick items off in [PLAN.md](../../PLAN.md), not here.
+Afterwards, Helium can manage many containers. Tick items off in [PLAN.md](../PLAN.md), not here.
 
 ## Items
 

@@ -1,6 +1,6 @@
 # Phase 6: First real site
 
-Afterwards, Helium can serve a real website. Tick items off in [PLAN.md](../../PLAN.md), not here.
+Afterwards, Helium can serve a real website. Tick items off in [PLAN.md](../PLAN.md), not here.
 
 A short phase with one aim: **a small harmless web app, running in your own container, on a real test server.** Everything around the container is done by hand, so you learn what Helium should automate.
 

@@ -1,6 +1,6 @@
 # Phase 10: Images and data
 
-Afterwards, Helium can build and run a whole web app, database included, with one command. Tick items off in [PLAN.md](../../PLAN.md), not here.
+Afterwards, Helium can build and run a whole web app, database included, with one command. Tick items off in [PLAN.md](../PLAN.md), not here.
 
 Ready-made software such as databases and language runtimes, and keeping its data safe.
 

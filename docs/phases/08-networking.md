@@ -1,6 +1,6 @@
 # Phase 8: Networking
 
-Afterwards, Helium can keep apps apart, or connect them on purpose. Tick items off in [PLAN.md](../../PLAN.md), not here.
+Afterwards, Helium can keep apps apart, or connect them on purpose. Tick items off in [PLAN.md](../PLAN.md), not here.
 
 Needs `sudo`, which changes the security picture, so item 8.1 comes before any networking. The mapping from Phase 3 maps container root to whoever runs Helium. Under `sudo` that is the server's real root.
 

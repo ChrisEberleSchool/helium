@@ -10,7 +10,7 @@
 
 ## Phase 1: Foundation
 
-[Details](docs/phases/01-foundation.md). Afterwards, Helium can understand what you type.
+[Details](phases/01-foundation.md). Afterwards, Helium can understand what you type.
 
 - [x] 1.0 Project setup
 - [x] 1.1 Build hygiene
@@ -23,7 +23,7 @@
 
 ## Phase 2: Processes
 
-[Details](docs/phases/02-processes.md). Afterwards, Helium can run a program and report how it went.
+[Details](phases/02-processes.md). Afterwards, Helium can run a program and report how it went.
 
 - [ ] 2.1 Launch and wait
 - [ ] 2.2 Exit codes
@@ -35,7 +35,7 @@
 
 ## Phase 3: Namespaces
 
-[Details](docs/phases/03-namespaces.md). Afterwards, Helium can hide the host from a program.
+[Details](phases/03-namespaces.md). Afterwards, Helium can hide the host from a program.
 
 - [ ] 3.1 Explore by hand
 - [ ] 3.2 UTS namespace
@@ -49,7 +49,7 @@
 
 ## Phase 4: Filesystem
 
-[Details](docs/phases/04-filesystem.md). Afterwards, Helium can run a program inside Alpine.
+[Details](phases/04-filesystem.md). Afterwards, Helium can run a program inside Alpine.
 
 - [ ] 4.1 Get a root filesystem
 - [ ] 4.2 `chroot` first
@@ -63,7 +63,7 @@
 
 ## Phase 5: Limits and hardening
 
-[Details](docs/phases/05-limits-and-hardening.md). Afterwards, Helium can contain a misbehaving program.
+[Details](phases/05-limits-and-hardening.md). Afterwards, Helium can contain a misbehaving program.
 
 - [ ] 5.1 Explore cgroups by hand
 - [ ] 5.2 Delegation
@@ -78,7 +78,7 @@
 
 ## Phase 6: First real site
 
-[Details](docs/phases/06-first-real-site.md). Afterwards, Helium can serve a real website.
+[Details](phases/06-first-real-site.md). Afterwards, Helium can serve a real website.
 
 - [ ] 6.1 `--network host`
 - [ ] 6.2 Prepare a cheap test server
@@ -91,7 +91,7 @@
 
 ## Phase 7: Lifecycle
 
-[Details](docs/phases/07-lifecycle.md). Afterwards, Helium can manage many containers.
+[Details](phases/07-lifecycle.md). Afterwards, Helium can manage many containers.
 
 - [ ] 7.1 IDs and state
 - [ ] 7.2 Locking
@@ -110,7 +110,7 @@
 
 ## Phase 8: Networking
 
-[Details](docs/phases/08-networking.md). Afterwards, Helium can keep apps apart, or connect them on purpose.
+[Details](phases/08-networking.md). Afterwards, Helium can keep apps apart, or connect them on purpose.
 
 - [ ] 8.1 Unprivileged UID ranges
 - [ ] 8.2 Build a network by hand
@@ -127,7 +127,7 @@
 
 ## Phase 9: Web apps
 
-[Details](docs/phases/09-web-apps.md). Afterwards, Helium can put a site online with one command.
+[Details](phases/09-web-apps.md). Afterwards, Helium can put a site online with one command.
 
 - [ ] 9.1 The port convention and readiness
 - [ ] 9.2 Domains and HTTPS through Caddy
@@ -146,7 +146,7 @@
 
 ## Phase 10: Images and data
 
-[Details](docs/phases/10-images-and-data.md). Afterwards, Helium can build and run a whole web app, database included, with one command.
+[Details](phases/10-images-and-data.md). Afterwards, Helium can build and run a whole web app, database included, with one command.
 
 - [ ] 10.1 `import`
 - [ ] 10.2 Metadata
@@ -170,7 +170,7 @@
 
 ## Phase 11: Managers and workers
 
-[Details](docs/phases/11-managers-and-workers.md). Afterwards, Helium can manage every server from your terminal.
+[Details](phases/11-managers-and-workers.md). Afterwards, Helium can manage every server from your terminal.
 
 - [ ] 11.1 Remote commands over plain SSH
 - [ ] 11.2 The agent
@@ -187,7 +187,7 @@
 
 ## Phase 12: Release
 
-[Details](docs/phases/12-release.md). Afterwards, Helium can be installed and used by others.
+[Details](phases/12-release.md). Afterwards, Helium can be installed and used by others.
 
 - [ ] 12.1 Consistent interface
 - [ ] 12.2 Config file

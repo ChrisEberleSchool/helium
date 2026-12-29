@@ -1,6 +1,6 @@
 # Phase 9: Web apps
 
-Afterwards, Helium can put a site online with one command. Tick items off in [PLAN.md](../../PLAN.md), not here.
+Afterwards, Helium can put a site online with one command. Tick items off in [PLAN.md](../PLAN.md), not here.
 
 Automate the annoying list from Phase 6. `deploy` runs files that are ready to run. Building from source comes in 10.13. Until then, if your project has a build step, run it first and deploy the result, such as `./dist`. Until remote deploys arrive in 11.6, copy the folder to the server (`rsync`) and run `deploy` there. The target:
 

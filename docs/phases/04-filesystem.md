@@ -1,6 +1,6 @@
 # Phase 4: Filesystem
 
-Afterwards, Helium can run a program inside Alpine. Tick items off in [PLAN.md](../../PLAN.md), not here.
+Afterwards, Helium can run a program inside Alpine. Tick items off in [PLAN.md](../PLAN.md), not here.
 
 ## Items
 
