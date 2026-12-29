@@ -73,7 +73,7 @@ cmake --build --preset debug
 ./build/helium
 ```
 
-You should see `~~~ Helium is running ~~~`.
+It should build without errors, and Helium should start.
 
 Do this before opening the editor. The build creates `build/compile_commands.json`, which tells the editor how Helium is compiled.
 

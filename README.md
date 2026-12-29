@@ -54,10 +54,13 @@ My philosophy here is to go back and forth with ai agents to construct a plan an
 
 How the code is organised and how to add to it: [STRUCTURE.md](STRUCTURE.md).
 
+### Commits and Versions
+
+How to write commit messages and release a version: [CONTRIBUTING.md](CONTRIBUTING.md).
+
 ### Project Plan
 
-The full plan is in [PLAN.md](PLAN.md). Useful places to start:
-
-- [Milestones](PLAN.md#milestones)
-- [How to use the worksheet](PLAN.md#how-to-use-this-worksheet)
-- [Roadmap and work items](PLAN.md#4-roadmap)
+- [PLAN.md](PLAN.md): the checklist. The only file to tick.
+- [docs/phases/](docs/phases): how to build each item, one file per phase.
+- [docs/helium-conf.md](docs/helium-conf.md): the file that describes an app.
+- [docs/design.md](docs/design.md): goals, decisions and testing.

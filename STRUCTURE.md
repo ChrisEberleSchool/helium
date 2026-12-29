@@ -1,6 +1,6 @@
 # Project Structure
 
-How Helium's code is organised, from the first line to `v1.0`. [PLAN.md](PLAN.md) says **what** to build. This says **where it goes** and **how to add it**.
+How Helium's code is organised, from the first line to `v1.0`. [PLAN.md](PLAN.md) says **what** to build next. This says **where it goes** and **how to add it**.
 
 ## The one question
 
@@ -34,12 +34,12 @@ Listed from lowest to highest. **An area may use itself and anything above it in
 
 | Area | Its job | Likely parts | Starts in |
 |---|---|---|---|
-| `base` | Tools everything needs. Knows nothing about containers | errors, log, args, commands, file_descriptor, paths, atomic_file, json | Phase 1 |
+| `base` | Tools everything needs. Knows nothing about containers | errors, log, args, commands, file_descriptor, paths, atomic_file, lock, json | Phase 1 |
 | `isolation` | One kernel feature per part | process, namespaces, id_map, init, mounts, rootfs, cgroups, capabilities, seccomp, terminal | Phase 2 |
 | `network` | Connecting containers | netlink, bridge, addresses, firewall, dns | Phase 8 |
 | `storage` | Images and data on disk | images, layers, archive, registry, volumes, secrets | Phase 10 |
 | `containers` | Combines the areas above into a container, and keeps track of it | runtime, state, monitor, logs, supervision | Phase 3 |
-| `apps` | Websites built from containers | deploy, versions, caddy, health, alerts, backup | Phase 9 |
+| `apps` | Websites built from containers | deploy, versions, caddy, health, config, build, alerts, backup | Phase 9 |
 | `remote` | Other servers | ownertoken, ssh, agent, workers, audit | Phase 11 |
 
 The part names are suggestions. The areas and their order are the fixed part.
@@ -60,17 +60,19 @@ You don't have to memorise this. `tests/structure.sh` checks it and tells you ho
 
 ## Your daily loop
 
-1. **Pick** the next item in [PLAN.md](PLAN.md).
+1. **Pick** the first unticked item in [PLAN.md](PLAN.md) and read its part of the phase file. Where a shell tool exists (`unshare`, `mount`, `ip`), try it by hand first.
 2. **Start the watcher** and leave it running:
 
    ```bash
    watchexec -w src -w CMakeLists.txt -e cpp,hpp,txt -- 'cmake --build --preset debug && ./build/helium'
    ```
 
-3. **Add the part** (steps below) and write the smallest version that works.
+3. **Add the part** (steps below) and write the smallest version that works. Then break it on purpose: wrong path, no permission, killed halfway.
 4. **Add a test.**
 5. **Run `./check.sh`.** It builds, tests, checks the structure and looks for likely bugs.
-6. **Tick the item** and commit the tick with the code.
+6. **Tick the item in `PLAN.md`** and commit the tick with the code. Nothing else needs ticking.
+
+Keep a `NOTES.md` with what surprised you. "Why did this return EPERM?" is most of the learning here.
 
 ## Add something new
 
@@ -208,10 +210,11 @@ These are the only times the plan should need more than a new line in a list:
 | When | Change |
 |---|---|
 | 1.4 | Give `project()` a version for `helium version` to print |
-| Phase 6 | Link the C++ library into the release build, so it runs on servers with an older one |
-| Phase 7 | Add the JSON library, if you use one |
-| Phase 10 | Add a decompression library (10.5), libcurl (10.7) and a fuzzing program |
-| 12.7 | Add install rules |
+| Phase 6 | Link the C++ library into the release build, so it runs on servers with an older one. The C library can't be handled this way, so build on the same Ubuntu version as the server, or an older one |
+| Phase 7 | Add the JSON library (nlohmann/json) |
+| Phase 8 | Add a fourth list for Bats tests that need root, labelled `root`, so they only run with `sudo ctest --preset debug -L root` |
+| Phase 10 | Add zlib and zstd (10.5), libcurl (10.7) and a fuzzing program |
+| 12.8 | Add install rules |
 
 Each is a few lines in the same file. Files that aren't code, such as a systemd service or AppArmor profile, go in a `packaging/` folder when you first need one.
 

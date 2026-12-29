@@ -1,1 +1,1 @@
-Checks: 'bugprone-*,performance-*,clang-analyzer-*,-bugprone-easily-swappable-parameters'
+Checks: 'bugprone-*,performance-*,clang-analyzer-*,-bugprone-easily-swappable-parameters,-bugprone-exception-escape'
