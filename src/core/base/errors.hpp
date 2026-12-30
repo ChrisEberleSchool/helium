@@ -11,5 +11,10 @@ namespace helium {
         std::string hint;       // how to fix it, or empty
     };
 
+    // Makes an Error from errno. Call it right after a system call fails,
+    // before anything else can change errno.
+    Error errno_error(const std::string& operation, const std::string& target);
+
     std::string to_string(const Error& error);
+
 } // namespace helium
