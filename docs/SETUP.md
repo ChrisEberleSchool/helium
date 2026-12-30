@@ -97,7 +97,7 @@ If it doesn't, press `Ctrl+Shift+P` and run **clangd: Restart language server**.
 Run the development watcher:
 
 ```bash
-watchexec -w src -w CMakeLists.txt -e cpp,hpp,txt -- 'cmake --build --preset debug && ./build/helium'
+./dev.sh
 ```
 
 Leave the terminal running while developing. VS Code handles editing, and the watcher handles rebuilding and running Helium.

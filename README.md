@@ -25,7 +25,7 @@ On a new computer, follow [SETUP.md](docs/SETUP.md) first.
 Start the development watcher in the Ubuntu terminal:
 
 ```bash
-watchexec -w src -w CMakeLists.txt -e cpp,hpp,txt -- 'cmake --build --preset debug && ./build/helium'
+./dev.sh
 ```
 
 Leave it running. Whenever you save a source file, Helium automatically rebuilds and runs. Build errors appear in the terminal.

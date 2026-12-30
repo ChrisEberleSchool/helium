@@ -14,8 +14,8 @@
 
 - [x] 1.0 Project setup
 - [x] 1.1 Build hygiene
-- [ ] 1.2 Test setup
-- [ ] 1.3 Argument parser
+- [x] 1.2 Test setup
+- [x] 1.3 Argument parser
 - [ ] 1.4 Command routing
 - [ ] 1.5 Errors and logging
 - [ ] 1.6 File descriptor wrapper

@@ -1,7 +1,7 @@
-#include <iostream>
+#include <print>
 
 int main() {
-    std::cout << "~~~ Helium is running ~~~\n";
+    std::println("Helium is running!");
 
     return 0;
 }

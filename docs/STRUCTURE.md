@@ -64,7 +64,7 @@ You don't have to memorise this. `tests/structure.sh` checks it and tells you ho
 2. **Start the watcher** and leave it running:
 
    ```bash
-   watchexec -w src -w CMakeLists.txt -e cpp,hpp,txt -- 'cmake --build --preset debug && ./build/helium'
+   ./dev.sh
    ```
 
 3. **Add the part** (steps below) and write the smallest version that works. Then break it on purpose: wrong path, no permission, killed halfway.

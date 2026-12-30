@@ -6,14 +6,17 @@ project(Helium LANGUAGES CXX)
 
 # Every .cpp in src/core and src/features. Headers don't need listing.
 set(HELIUM_SOURCES
+    src/core/base/args.cpp
 )
 
 # Every unit test, such as src/core/base/args.test.cpp
 set(HELIUM_UNIT_TESTS
+    src/core/base/args.test.cpp
 )
 
 # Every Bats test, such as tests/run.bats
 set(HELIUM_BATS_TESTS
+    tests/run.bats
 )
 
 # ---- You rarely need to touch anything below -------------------------------
@@ -24,12 +27,6 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 set(CMAKE_CXX_SCAN_FOR_MODULES OFF)  # not used, and it confuses clangd
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
-set(HELIUM_UNIT_TESTS
-    src/core/base/smoke.test.cpp
-)
-set(HELIUM_BATS_TESTS
-    tests/run.bats
-)
 
 option(HELIUM_SANITIZE "Build with AddressSanitizer and UBSan" OFF)
 
