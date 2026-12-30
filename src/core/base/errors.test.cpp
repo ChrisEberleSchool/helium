@@ -1,0 +1,12 @@
+#include "core/base/errors.hpp"
+#include <catch2/catch_test_macros.hpp>
+
+TEST_CASE("an error without a hint is one line") {
+    const helium::Error error{"open", "/etc/helium.conf", "Permission denied", ""};
+    CHECK(helium::to_string(error) == "open /etc/helium.conf: Permission denied");
+}
+
+TEST_CASE("an error with a hint is two lines") {
+    const helium::Error error{"open", "/etc/helium.conf", "Permission denied", "Check the file permissions"};
+    CHECK(helium::to_string(error) == "open /etc/helium.conf: Permission denied\nHint: Check the file permissions");
+}

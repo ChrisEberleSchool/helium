@@ -7,6 +7,7 @@ project(Helium VERSION 0.0.0 LANGUAGES CXX)
 # Every .cpp in src/core and src/features. Headers don't need listing.
 set(HELIUM_SOURCES
     src/core/base/args.cpp
+    src/core/base/errors.cpp
     src/features/version.cpp
     src/features/help.cpp
 )
@@ -14,6 +15,7 @@ set(HELIUM_SOURCES
 # Every unit test, such as src/core/base/args.test.cpp
 set(HELIUM_UNIT_TESTS
     src/core/base/args.test.cpp
+    src/core/base/errors.test.cpp
 )
 
 # Every Bats test, such as tests/run.bats
