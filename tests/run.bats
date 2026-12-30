@@ -1,5 +1,7 @@
 #!/usr/bin/env bats
 
+bats_require_minimum_version 1.5.0
+
 @test "no command shows the help" {
     run "$HELIUM"
     [ "$status" -eq 0 ]
@@ -48,4 +50,23 @@
     run "$HELIUM" run echo hello
     [ "$status" -eq 1 ]
     [[ "$output" == *"needs a program"* ]]
+}
+
+@test "run returns the program's exit code" {
+    run "$HELIUM" run -- sh -c 'exit 42'
+    [ "$status" -eq 42 ]
+}
+
+@test "run returns 128 + the signal if the program is killed" {
+    run "$HELIUM" run -- sh -c 'kill -9 $$'
+    [ "$status" -eq 137 ]
+}
+
+@test "run returns 127 if the program isn't found" {
+    run -127 "$HELIUM" run -- doesnotexist
+}
+
+@test "run returns 126 if the program can't be run" {
+    run "$HELIUM" run -- /etc/passwd
+    [ "$status" -eq 126 ]
 }

@@ -2,9 +2,11 @@
 
 #include <sys/wait.h>
 #include <unistd.h>
+#include <cerrno>
 
 namespace helium {
 
+// Runs a program in a child process, waits for it to finish, and returns its exit code.
 std::expected<int, Error> run_process(std::vector<std::string> command) {
     if (command.empty()) {
         return std::unexpected(Error{"run", "program", "no program was given", ""});
@@ -28,7 +30,10 @@ std::expected<int, Error> run_process(std::vector<std::string> command) {
     // fork gives 0 to the child. It turns into the other program.
     if (child == 0) {
         execvp(argv[0], argv.data());
-        _exit(127);  // only runs if execvp failed
+        if (errno == ENOENT) {
+            _exit(127);  // command not found
+        }
+        _exit(126);  // command found but not executable
     }
 
     // The parent gets the child's ID, and waits for it to finish.
@@ -36,7 +41,10 @@ std::expected<int, Error> run_process(std::vector<std::string> command) {
     if (waitpid(child, &status, 0) == -1) {
         return std::unexpected(errno_error("wait for", command[0]));
     }
-    return status;
+    if(WIFEXITED(status)) {
+        return WEXITSTATUS(status);
+    }
+    return 128 + WTERMSIG(status);  // killed by a signal
 }
 
 }  // namespace helium
