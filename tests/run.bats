@@ -70,3 +70,12 @@ bats_require_minimum_version 1.5.0
     run "$HELIUM" run -- /etc/passwd
     [ "$status" -eq 126 ]
 }
+
+@test "run returns 125 if Helium itself fails" {
+    # Root ignores this limit, so fork would still work.
+    [ "$(id -u)" -ne 0 ] || skip "needs a normal user"
+    # No new processes allowed, so fork fails. The leak checker needs to fork too, so it's off.
+    run bash -c 'ulimit -u 1; ASAN_OPTIONS=detect_leaks=0 exec "$HELIUM" run -- echo hello'
+    [ "$status" -eq 125 ]
+    [[ "$output" == *"fork echo"* ]]
+}
