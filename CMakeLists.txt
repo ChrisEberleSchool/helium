@@ -1,12 +1,14 @@
 cmake_minimum_required(VERSION 3.28)
 
-project(Helium LANGUAGES CXX)
+project(Helium VERSION 0.0.0 LANGUAGES CXX)
 
 # ---- Edit these lists ------------------------------------------------------
 
 # Every .cpp in src/core and src/features. Headers don't need listing.
 set(HELIUM_SOURCES
     src/core/base/args.cpp
+    src/features/version.cpp
+    src/features/help.cpp
 )
 
 # Every unit test, such as src/core/base/args.test.cpp
@@ -17,6 +19,8 @@ set(HELIUM_UNIT_TESTS
 # Every Bats test, such as tests/run.bats
 set(HELIUM_BATS_TESTS
     tests/run.bats
+    tests/version.bats
+    tests/help.bats
 )
 
 # ---- You rarely need to touch anything below -------------------------------
@@ -37,6 +41,7 @@ file(CONFIGURE OUTPUT empty.cpp CONTENT "")
 add_library(helium_lib STATIC ${HELIUM_SOURCES} ${CMAKE_BINARY_DIR}/empty.cpp)
 target_include_directories(helium_lib PUBLIC src)
 target_compile_options(helium_lib PUBLIC -Wall -Wextra -Wpedantic)
+target_compile_definitions(helium_lib PRIVATE HELIUM_VERSION="${PROJECT_VERSION}")
 if(HELIUM_SANITIZE)
     target_compile_options(helium_lib PUBLIC -fsanitize=address,undefined -fno-omit-frame-pointer)
     target_link_options(helium_lib PUBLIC -fsanitize=address,undefined)

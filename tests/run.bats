@@ -1,7 +1,12 @@
 #!/usr/bin/env bats
 
-@test "helium starts" {
+@test "no command shows the help" {
     run "$HELIUM"
     [ "$status" -eq 0 ]
-    [[ "$output" == *"Helium is running"* ]]
+    [[ "$output" == "Usage: "* ]]
+}
+@test "an unknown command is an error" {
+    run "$HELIUM" banana
+    [ "$status" -eq 1 ]
+    [[ "$output" == *"unknown command banana"* ]]
 }
