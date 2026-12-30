@@ -18,7 +18,7 @@
 - [x] 1.3 Argument parser
 - [x] 1.4 Command routing
 - [x] 1.5 Errors and logging
-- [ ] 1.6 File descriptor wrapper
+- [x] 1.6 File descriptor wrapper
 - [ ] **Finish Phase 1:** everything under "Done when" works
 
 ## Phase 2: Processes
