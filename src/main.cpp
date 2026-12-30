@@ -28,7 +28,11 @@ int main(int argc, char** argv) {
     // Find the command in the list and run it.
     for (const helium::Command& command : commands) {
         if (command.name == args->command) {
-
+            // No command takes anything extra yet.
+            if (!args->arguments.empty() || !args->rest.empty()) {
+                std::println(stderr, "helium: {} doesn't take any arguments", command.name);
+                return 1;
+            }
             // run and return the exit code from the command.
             return command.run(commands);
         }
