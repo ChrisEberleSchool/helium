@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 3.28)
 
-project(Helium VERSION 0.0.0 LANGUAGES CXX)
+project(Helium VERSION 0.1.0 LANGUAGES CXX)
 
 # ---- Edit these lists ------------------------------------------------------
 

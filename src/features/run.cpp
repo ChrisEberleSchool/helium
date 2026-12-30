@@ -12,8 +12,8 @@ int helium::run_command(const Args& args, const std::vector<Command>& /*commands
 
     const auto status = run_process(args.rest);
     if (!status) {
-        log_error(to_string(status.error()));
-        return 125;  // Helium itself failed
+        log_error(to_string(status.error().error));
+        return status.error().exit_code;
     }
     return status.value();
 }

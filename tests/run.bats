@@ -79,3 +79,46 @@ bats_require_minimum_version 1.5.0
     [ "$status" -eq 125 ]
     [[ "$output" == *"fork echo"* ]]
 }
+
+@test "run says why a program couldn't start" {
+    run -127 "$HELIUM" run -- doesnotexist
+    [[ "$output" == *"run doesnotexist: No such file or directory"* ]]
+
+    run -126 "$HELIUM" run -- /etc/passwd
+    [[ "$output" == *"run /etc/passwd: Permission denied"* ]]
+}
+
+@test "run gives the program only stdin, stdout and stderr" {
+    # ls opens 3 itself, to read the folder.
+    exec 9</dev/null
+    run "$HELIUM" run -- ls /proc/self/fd
+    [ "$output" = $'0\n1\n2\n3' ]
+}
+
+@test "run works when SIGCHLD is ignored" {
+    run bash -c 'trap "" CHLD; exec "$HELIUM" run -- sh -c "exit 42"'
+    [ "$status" -eq 42 ]
+}
+
+@test "SIGTERM stops the program and leaves nothing behind" {
+    "$HELIUM" run -- sleep 98.7654 3>&- &
+    sleep 0.5
+    pgrep -f '^sleep 98.7654'
+    kill -TERM $!
+    code=0
+    wait $! || code=$?
+    [ "$code" -eq 143 ]
+    ! pgrep -f '^sleep 98.7654'
+}
+
+@test "Ctrl+C reaches the program once and leaves nothing behind" {
+    # script gives Helium a real terminal, and \003 is what Ctrl+C types.
+    program='trap "echo got-it" INT; sleep 97.6543; sleep 0.3; exit 5'
+    export program
+    run bash -c '(sleep 1; printf "\003"; sleep 1) |
+        script -qec "\"$HELIUM\" run -- bash -c \"\$program\"" /dev/null'
+    echo "$output"
+    [ "$status" -eq 5 ]
+    [ "$(grep -o got-it <<<"$output" | wc -l)" -eq 1 ]
+    ! pgrep -f '^sleep 97.6543'
+}

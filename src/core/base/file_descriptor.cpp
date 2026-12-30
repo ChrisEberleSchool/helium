@@ -35,3 +35,11 @@ std::expected<helium::FileDescriptor, helium::Error> helium::open_file(const std
     }
     return FileDescriptor(number);
 }
+
+std::expected<helium::Pipe, helium::Error> helium::make_pipe() {
+    int ends[2];
+    if (::pipe2(ends, O_CLOEXEC) == -1) {
+        return std::unexpected(errno_error("create", "pipe"));
+    }
+    return Pipe{FileDescriptor(ends[0]), FileDescriptor(ends[1])};
+}

@@ -27,11 +27,11 @@
 
 - [x] 2.1 Launch and wait
 - [x] 2.2 Exit codes
-- [ ] 2.3 Report exec failure properly
-- [ ] 2.4 Capture output
-- [ ] 2.5 Signals
-- [ ] 2.6 Cleanup
-- [ ] **Release v0.1:** everything under "Done when" works
+- [x] 2.3 Report exec failure properly
+- [x] 2.4 Capture output
+- [x] 2.5 Signals
+- [x] 2.6 Cleanup
+- [x] **Release v0.1:** everything under "Done when" works
 
 ## Phase 3: Namespaces
 

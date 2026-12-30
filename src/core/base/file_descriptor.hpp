@@ -31,4 +31,13 @@ private:
 // Opens a file. `flags` are the ones from open(2), such as O_RDONLY.
 std::expected<FileDescriptor, Error> open_file(const std::string& path, int flags);
 
+// A one-way tube: what goes into write_end comes out of read_end.
+struct Pipe {
+    FileDescriptor read_end;
+    FileDescriptor write_end;
+};
+
+// Makes a pipe that doesn't leak into programs Helium starts.
+std::expected<Pipe, Error> make_pipe();
+
 } // namespace helium
