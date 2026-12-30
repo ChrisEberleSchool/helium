@@ -8,6 +8,7 @@ project(Helium VERSION 0.0.0 LANGUAGES CXX)
 set(HELIUM_SOURCES
     src/core/base/args.cpp
     src/core/base/errors.cpp
+    src/core/base/log.cpp
     src/features/version.cpp
     src/features/help.cpp
 )
