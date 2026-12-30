@@ -21,8 +21,8 @@ const helium::Option* find_option(const std::vector<helium::Option>& options,
 
 }  // namespace
 
-std::expected<helium::Args, std::string> helium::parse_args(const std::vector<std::string>& words,
-                                                            const KnownOptions& known) {
+std::expected<helium::Args, helium::Error> helium::parse_args(const std::vector<std::string>& words,
+                                                              const KnownOptions& known) {
     Args result;
 
     // Which options are allowed right now, and where to save them.
@@ -44,7 +44,7 @@ std::expected<helium::Args, std::string> helium::parse_args(const std::vector<st
         if (looks_like_option(word)) {
             const Option* option = find_option(allowed, word);
             if (option == nullptr) {
-                return std::unexpected("unknown option " + word);
+                return std::unexpected(helium::Error{"option", word, "not recognised", ""});
             }
 
             std::string value;
@@ -52,7 +52,7 @@ std::expected<helium::Args, std::string> helium::parse_args(const std::vector<st
                 // The value is the next word, so move on to it.
                 i++;
                 if (i >= words.size() || looks_like_option(words[i])) {
-                    return std::unexpected("option " + word + " needs a value");
+                    return std::unexpected(helium::Error{"option", word, "needs a value", ""});
                 }
                 value = words[i];
             }

@@ -6,6 +6,8 @@
 #include <string>
 #include <vector>
 
+#include "core/base/errors.hpp"
+
 namespace helium {
 
 // An option Helium accepts, such as --debug or --name.
@@ -30,7 +32,7 @@ struct Args {
 };
 
 // `words` is everything typed after `helium`. Gives back an error message if it makes no sense.
-std::expected<Args, std::string> parse_args(const std::vector<std::string>& words,
-                                            const KnownOptions& known);
+std::expected<Args, Error> parse_args(const std::vector<std::string>& words,
+                                      const KnownOptions& known);
 
 }  // namespace helium

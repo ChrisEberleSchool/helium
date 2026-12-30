@@ -15,7 +15,7 @@ int main(int argc, char** argv) {
 
     // If parsing failed, print the error and exit.
     if (!args) {
-        std::println(stderr, "helium: {}", args.error());
+        std::println(stderr, "helium: {}", helium::to_string(args.error()));
         return 1;
     }
 

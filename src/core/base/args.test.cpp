@@ -25,7 +25,7 @@ helium::Args parse(const Words& words) {
 std::string parse_error(const Words& words) {
     auto result = helium::parse_args(words, known);
     REQUIRE(!result.has_value());
-    return result.error();
+    return helium::to_string(result.error());
 }
 
 }  // namespace
@@ -76,17 +76,17 @@ TEST_CASE("the command is never --") {
 }
 
 TEST_CASE("unknown options are errors") {
-    CHECK(parse_error({"--nope"}) == "unknown option --nope");
-    CHECK(parse_error({"run", "--nope"}) == "unknown option --nope");
+    CHECK(parse_error({"--nope"}) == "option --nope: not recognised");
+    CHECK(parse_error({"run", "--nope"}) == "option --nope: not recognised");
 }
 
 TEST_CASE("options only work on their own side of the command") {
-    CHECK(parse_error({"--name", "web", "run"}) == "unknown option --name");
-    CHECK(parse_error({"run", "--debug"}) == "unknown option --debug");
+    CHECK(parse_error({"--name", "web", "run"}) == "option --name: not recognised");
+    CHECK(parse_error({"run", "--debug"}) == "option --debug: not recognised");
 }
 
 TEST_CASE("a missing value is an error") {
-    CHECK(parse_error({"run", "--name"}) == "option --name needs a value");
-    CHECK(parse_error({"run", "--name", "--flag"}) == "option --name needs a value");
-    CHECK(parse_error({"run", "--name", "--", "ls"}) == "option --name needs a value");
+    CHECK(parse_error({"run", "--name"}) == "option --name: needs a value");
+    CHECK(parse_error({"run", "--name", "--flag"}) == "option --name: needs a value");
+    CHECK(parse_error({"run", "--name", "--", "ls"}) == "option --name: needs a value");
 }
