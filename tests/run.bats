@@ -10,3 +10,9 @@
     [ "$status" -eq 1 ]
     [[ "$output" == *"unknown command banana"* ]]
 }
+
+@test "extra words are an error" {
+    run "$HELIUM" version help
+    [ "$status" -eq 1 ]
+    [[ "$output" == *"doesn't take any arguments"* ]]
+}

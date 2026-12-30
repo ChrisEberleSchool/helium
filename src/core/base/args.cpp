@@ -2,8 +2,6 @@
 
 #include <cstddef>
 
-namespace helium {
-
 namespace {
 
 bool looks_like_option(const std::string& word) {
@@ -11,8 +9,9 @@ bool looks_like_option(const std::string& word) {
 }
 
 // The option with this name, or nullptr if it isn't in the list.
-const Option* find_option(const std::vector<Option>& options, const std::string& name) {
-    for (const Option& option : options) {
+const helium::Option* find_option(const std::vector<helium::Option>& options,
+                                  const std::string& name) {
+    for (const helium::Option& option : options) {
         if (option.name == name) {
             return &option;
         }
@@ -22,8 +21,8 @@ const Option* find_option(const std::vector<Option>& options, const std::string&
 
 }  // namespace
 
-std::expected<Args, std::string> parse_args(const std::vector<std::string>& words,
-                                            const KnownOptions& known) {
+std::expected<helium::Args, std::string> helium::parse_args(const std::vector<std::string>& words,
+                                                            const KnownOptions& known) {
     Args result;
 
     // Which options are allowed right now, and where to save them.
@@ -79,5 +78,3 @@ std::expected<Args, std::string> parse_args(const std::vector<std::string>& word
 
     return result;
 }
-
-}  // namespace helium

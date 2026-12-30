@@ -16,7 +16,7 @@
 - [x] 1.1 Build hygiene
 - [x] 1.2 Test setup
 - [x] 1.3 Argument parser
-- [ ] 1.4 Command routing
+- [x] 1.4 Command routing
 - [ ] 1.5 Errors and logging
 - [ ] 1.6 File descriptor wrapper
 - [ ] **Finish Phase 1:** everything under "Done when" works

@@ -1,17 +1,15 @@
 #include "features/help.hpp"
+
 #include <print>
 
-namespace helium {
+#include "core/base/commands.hpp"
 
-int help_command() {
+int helium::help_command(const std::vector<Command>& commands) {
     std::println("Usage: helium <command>");
-
     std::println("");
     std::println("Commands:");
-    std::println("  help      Show this help");
-    std::println("  version   Show the version");
-    
+    for (const Command& command : commands) {
+        std::println("  {:<10}{}", command.name, command.summary);
+    }
     return 0;
 }
-
-} // helium namespace
