@@ -24,6 +24,7 @@ set(HELIUM_BATS_TESTS
     tests/run.bats
     tests/version.bats
     tests/help.bats
+    tests/debug.bats
 )
 
 # ---- You rarely need to touch anything below -------------------------------
