@@ -10,8 +10,10 @@ set(HELIUM_SOURCES
     src/core/base/errors.cpp
     src/core/base/file_descriptor.cpp
     src/core/base/log.cpp
+    src/core/isolation/process.cpp
     src/features/version.cpp
     src/features/help.cpp
+    src/features/run.cpp
 )
 
 # Every unit test, such as src/core/base/args.test.cpp
@@ -19,6 +21,7 @@ set(HELIUM_UNIT_TESTS
     src/core/base/args.test.cpp
     src/core/base/errors.test.cpp
     src/core/base/file_descriptor.test.cpp
+    src/core/isolation/process.test.cpp
 )
 
 # Every Bats test, such as tests/run.bats

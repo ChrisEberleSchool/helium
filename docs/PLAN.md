@@ -25,7 +25,7 @@
 
 [Details](phases/02-processes.md). Afterwards, Helium can run a program and report how it went.
 
-- [ ] 2.1 Launch and wait
+- [x] 2.1 Launch and wait
 - [ ] 2.2 Exit codes
 - [ ] 2.3 Report exec failure properly
 - [ ] 2.4 Capture output

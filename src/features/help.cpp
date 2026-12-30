@@ -4,7 +4,7 @@
 
 #include "core/base/commands.hpp"
 
-int helium::help_command(const std::vector<Command>& commands) {
+int helium::help_command(const Args& /*args*/, const std::vector<Command>& commands) {
     std::println("Usage: helium <command>");
     std::println("");
     std::println("Commands:");

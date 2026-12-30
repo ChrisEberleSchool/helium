@@ -5,6 +5,7 @@
 #include "core/base/commands.hpp"
 #include "core/base/log.hpp"
 #include "features/help.hpp"
+#include "features/run.hpp"
 #include "features/version.hpp"
 
 int main(int argc, char** argv) {
@@ -32,27 +33,29 @@ int main(int argc, char** argv) {
     // The list of commands that helium supports.
     const std::vector<helium::Command> commands{
         {"help", "Show this help", helium::help_command},
+        {"run", "Run a program", helium::run_command, true},
         {"version", "Show the version", helium::version_command},
     };
 
     // Find the command in the list and run it.
     for (const helium::Command& command : commands) {
         if (command.name == args->command) {
-            // No command takes anything extra yet.
-            if (!args->arguments.empty() || !args->rest.empty()) {
+            // Most commands don't take anything extra.
+            const bool has_extra = !args->arguments.empty() || !args->rest.empty();
+            if (has_extra && !command.takes_program) {
                 helium::log_error(command.name + " doesn't take any arguments");
                 return 1;
             }
 
             // Run it and return its exit code.
             helium::log_debug("running " + command.name);
-            return command.run(commands);
+            return command.run(*args, commands);
         }
     }
 
     // If no command was given, show the help message.
     if (args->command.empty()) {
-        return helium::help_command(commands);
+        return helium::help_command(*args, commands);
     }
 
     // If we got here, the command was not recognized.
